@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffdde1;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            height: 60px; /* Espacio para botones */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff2e55;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            position: absolute; /* Importante para moverlo */
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Estilos para el mensaje final */
+        #messageContainer h1 {
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="questionContainer">
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDJjZDY4bm94Ynd1ODB4dnN4Z3J6amQ2aG1tZ3g2aDJ2Z3h5a3Z4dyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
+        </div>
+
+        <p>No acepto un no por respuesta... 👀</p>
+
+        <div class="btn-group">
+            <button id="yesBtn">¡Siiii! 😍</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="messageContainer">
+        <h1>¡Sabía que dirías que sí! ❤️</h1>
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat">
+        </div>
+        <p>¡Arely Ortega Romo, que diga...mi amor, mi Ly...mi novia! Te amo.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionContainer = document.getElementById('questionContainer');
+        const messageContainer = document.getElementById('messageContainer');
+
+        // Lógica del botón "No" que se escapa
+        const moveButton = () => {
+            const containerRect = questionContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calcular límites para que no se salga del contenedor
+            const i = Math.floor(Math.random() * (containerRect.width - btnRect.width)) + 1;
+            const j = Math.floor(Math.random() * (containerRect.height - btnRect.height)) + 1;
+
+            noBtn.style.left = i + 'px';
+            noBtn.style.top = j + 'px';
+        };
+
+        noBtn.addEventListener('mouseover', moveButton); // Para PC
+        noBtn.addEventListener('touchstart', moveButton); // Para Móvil
+
+        // Lógica del botón "Sí"
+        yesBtn.addEventListener('click', () => {
+            questionContainer.classList.add('hidden');
+            messageContainer.classList.remove('hidden');
+            
+            // Lanzar confetti
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+    </script>
+</body>
+</html>
